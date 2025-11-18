@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /tasks/{taskId} {
+      // Allow creating if the new document has a userId matching the logged-in user
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+      
+      // Allow read/update/delete only if the existing doc's userId matches
+      allow read, update, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+  }
+}

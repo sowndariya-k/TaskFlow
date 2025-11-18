@@ -1,0 +1,10 @@
+# Firebase
+firebase-debug.log
+firebase-debug.*.log
+
+# Secret credentials
+firebase-key.json
+
+# Dependencies
+node_modules/
+functions/node_modules/
